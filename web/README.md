@@ -20,5 +20,15 @@ its inline style and script, and `icons/`.
   `coldsleep/output/imagegen/android/playstore-icon-512.png`,
   `sanlo/sanlo/app/web/icons/Icon-512.png` and
   `sanlo/pilares/app/web/icons/Icon-512.png`.
-- **Not deployed yet:** it needs a host name and a Caddy site, as the
-  apps' own pages have on custos.
+- **Served** by GitHub Pages at https://apps.poiu.bid, deployed by
+  `.github/workflows/pages.yml` on each push to `web/`. The domain is
+  in the repo's Pages settings, not in a CNAME file (Actions
+  deployments ignore one).
+- **DNS** (Cloudflare, zone poiu.bid):
+  - `apps` is a CNAME to `mosteo.github.io`, DNS only: GitHub makes
+    its certificate, and Cloudflare's blocks in Spain during football
+    don't reach it.
+  - `unexpectedevelopments` is a proxied A to 192.0.2.1, never
+    reached: a Redirect Rule in the zone sends it to
+    `https://apps.poiu.bid` with the path. GitHub Pages serves one
+    custom domain only.
