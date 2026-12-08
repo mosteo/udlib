@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnexpecteDevelopments</title>
+<meta name="description" content="Apps pequeñas para cosas concretas.
+Small apps for specific things. Malgrandaj aplikaĵoj por konkretaj
+aferoj.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icons/etpa.png">
+<style>
+:root {
+  --bg: #f6f1e8;
+  --bg2: #efe7d8;
+  --card: #fffdf8;
+  --ink: #241d16;
+  --soft: #6b5f52;
+  --line: #e4d9c6;
+  --chip: #f1eadd;
+  --mark: #c0562f;
+  --shadow: 0 1px 2px #0000000d, 0 8px 24px #3a28140f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120f;
+    --bg2: #1c1814;
+    --card: #211c17;
+    --ink: #f2ebe0;
+    --soft: #b3a796;
+    --line: #362e26;
+    --chip: #2c251e;
+    --mark: #e7865c;
+    --shadow: 0 1px 2px #0006, 0 8px 24px #0005;
+  }
+}
+* { box-sizing: border-box; }
+html[data-lang="es"] .tr > :not([lang="es"]),
+html[data-lang="en"] .tr > :not([lang="en"]),
+html[data-lang="eo"] .tr > :not([lang="eo"]) { display: none; }
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, var(--bg2), transparent),
+    var(--bg);
+  min-height: 100vh;
+}
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+header.top {
+  display: flex; justify-content: flex-end; padding-top: 1.25rem;
+}
+.langs {
+  display: flex; gap: .25rem; padding: .25rem;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: var(--shadow);
+}
+.langs button {
+  font: 600 .8125rem/1 var(--sans); letter-spacing: .04em;
+  color: var(--soft); background: none; border: 0;
+  padding: .5rem .75rem; border-radius: 999px; cursor: pointer;
+}
+.langs button[aria-pressed="true"] {
+  color: var(--card); background: var(--ink);
+}
+.hero { padding: 4.5rem 0 3.5rem; }
+.dots { display: flex; gap: .5rem; margin-bottom: 1.75rem; }
+.dots i {
+  width: .75rem; height: .75rem; border-radius: 50%;
+  background: var(--c);
+}
+h1 {
+  font: 600 clamp(2rem, 8.5vw, 4.25rem)/1.05 var(--serif);
+  letter-spacing: -.02em; margin: 0 0 1.25rem;
+}
+h1 b { color: var(--mark); font-weight: inherit; }
+.lede {
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem); color: var(--soft);
+  max-width: 38rem; margin: 0;
+}
+.grid {
+  display: grid; gap: 1.25rem; padding: 0; margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  list-style: none;
+}
+.app {
+  position: relative; display: flex; flex-direction: column;
+  gap: 1rem; padding: 1.5rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: 1.25rem;
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.app::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: .3rem;
+  background: var(--c);
+}
+.app:hover { transform: translateY(-3px); }
+.head { display: flex; align-items: center; gap: 1rem; }
+.head img {
+  width: 4.5rem; height: 4.5rem; border-radius: 22%; flex: none;
+  box-shadow: 0 2px 8px #0000002a;
+  /* Birradar's is see-through: white, as its launcher has it. */
+  background: #fff;
+}
+h2 { font: 600 1.5rem/1.15 var(--serif); margin: 0; }
+.kind { color: var(--soft); font-size: .9375rem; margin: .15rem 0 0; }
+.app > p { margin: 0; }
+.chips {
+  display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0;
+  list-style: none;
+}
+.chips li {
+  font-size: .8125rem; padding: .2rem .65rem; border-radius: 999px;
+  background: var(--chip); color: var(--soft);
+}
+.soon {
+  margin-top: auto; display: inline-flex; align-items: center;
+  gap: .55rem; align-self: flex-start; font-weight: 600;
+  font-size: .875rem; padding: .5rem .9rem; border-radius: 999px;
+  border: 1px dashed var(--c); color: var(--ink);
+}
+.soon::before {
+  content: ""; width: .5rem; height: .5rem; border-radius: 50%;
+  background: var(--c); animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .soon::before { animation: none; }
+  .app { transition: none; }
+  .app:hover { transform: none; }
+}
+footer {
+  margin: 4rem 0 0; padding: 2rem 0 3rem; color: var(--soft);
+  border-top: 1px solid var(--line); font-size: .9375rem;
+  display: flex; flex-wrap: wrap; gap: .5rem 2rem;
+  justify-content: space-between;
+}
+footer p { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <nav class="langs" aria-label="Idioma · Language · Lingvo">
+    <button type="button" data-set="es" lang="es">ES</button>
+    <button type="button" data-set="en" lang="en">EN</button>
+    <button type="button" data-set="eo" lang="eo">EO</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="dots" aria-hidden="true">
+    <i style="--c:#c0562f"></i><i style="--c:#e6b400"></i>
+    <i style="--c:#3fb6e0"></i><i style="--c:#02a254"></i>
+    <i style="--c:#7b1fa2"></i>
+  </div>
+  <h1>Unexpecte<wbr><b>D</b>evelopments</h1>
+  <p class="lede tr">
+    <span lang="es">Apps pequeñas para cosas concretas: leer, salir,
+      jugar y no perderse las fiestas. Todas están en pruebas; pronto,
+      en Google Play.</span>
+    <span lang="en">Small apps for specific things: reading, going out,
+      playing and not missing the festivities. All of them are being
+      tested; coming soon to Google Play.</span>
+    <span lang="eo">Malgrandaj aplikaĵoj por konkretaj aferoj: legi,
+      eliri, ludi kaj ne maltrafi la festojn. Ĉiuj estas provataj;
+      baldaŭ ĉe Google Play.</span>
+  </p>
+</section>
+
+<main>
+<ul class="grid">
+
+<li class="app" style="--c:#c0562f">
+  <div class="head">
+    <img src="icons/etpa.png" alt="" width="72" height="72">
+    <div>
+      <h2>Etpa</h2>
+      <p class="kind tr">
+        <span lang="es">Historias interactivas</span>
+        <span lang="en">Interactive stories</span>
+        <span lang="eo">Interagaj rakontoj</span>
+      </p>
+    </div>
+  </div>
+  <p class="tr">
+    <span lang="es">Novelas cortas que escribe una IA mientras las
+      juegas: cada turno, una escena, y tú decides cómo sigue. Elige
+      un género o el estilo de un autor.</span>
+    <span lang="en">Short novels an AI writes as you play them: each
+      turn a scene, and you decide what happens next. Pick a genre or
+      an author's style.</span>
+    <span lang="eo">Mallongaj romanoj, kiujn AI verkas dum vi ludas
+      ilin: ĉiu vico estas sceno, kaj vi decidas, kio sekvos. Elektu
+      ĝenron aŭ la stilon de aŭtoro.</span>
+  </p>
+  <ul class="chips">
+    <li>Android</li>
+    <li>Español · English · Esperanto</li>
+  </ul>
+  <p class="soon tr">
+    <span lang="es">Próximamente en Google Play</span>
+    <span lang="en">Coming soon to Google Play</span>
+    <span lang="eo">Baldaŭ ĉe Google Play</span>
+  </p>
+</li>
+
+<li class="app" style="--c:#e6b400">
+  <div class="head">
+    <img src="icons/birradar.png" alt="" width="72" height="72">
+    <div>
+      <h2>Birradar</h2>
+      <p class="kind tr">
+        <span lang="es">El precio de la caña, en un mapa</span>
+        <span lang="en">Draft-beer prices on a map</span>
+        <span lang="eo">Prezoj de barelbiero sur mapo</span>
+      </p>
+    </div>
+  </div>
+  <p class="tr">
+    <span lang="es">Encuentra bares y compara el precio de la cerveza
+      de barril cerca de ti, con precios que aporta la propia
+      comunidad.</span>
+    <span lang="en">Find bars and compare draft-beer prices near you,
+      with prices shared by the community itself.</span>
+    <span lang="eo">Trovu drinkejojn kaj komparu la prezojn de
+      barelbiero proksime de vi, laŭ prezoj kunhavigitaj de la
+      komunumo mem.</span>
+  </p>
+  <ul class="chips">
+    <li class="tr">
+      <span lang="es">España</span>
+      <span lang="en">Spain</span>
+      <span lang="eo">Hispanio</span>
+    </li>
+    <li>Español · English · Esperanto</li>
+  </ul>
+  <p class="soon tr">
+    <span lang="es">Próximamente en Google Play</span>
+    <span lang="en">Coming soon to Google Play</span>
+    <span lang="eo">Baldaŭ ĉe Google Play</span>
+  </p>
+</li>
+
+<li class="app" style="--c:#02a254">
+  <div class="head">
+    <img src="icons/sanlo.png" alt="" width="72" height="72">
+    <div>
+      <h2>SanLo</h2>
+      <p class="kind tr">
+        <span lang="es">Fiestas de San Lorenzo, Huesca</span>
+        <span lang="en">San Lorenzo festival, Huesca</span>
+        <span lang="eo">Festoj de Sankta Laŭrenco, Huesca</span>
+      </p>
+    </div>
+  </div>
+  <p class="tr">
+    <span lang="es">El programa de las fiestas en el bolsillo: qué hay
+      ahora mismo y qué viene, también sin conexión. App no
+      oficial.</span>
+    <span lang="en">The festival's programme in your pocket: what's on
+      right now and what's coming, offline too. Unofficial
+      app.</span>
+    <span lang="eo">La programo de la festoj en via poŝo: kio okazas
+      nun kaj kio venos, ankaŭ senkonekte. Neoficiala
+      aplikaĵo.</span>
+  </p>
+  <ul class="chips">
+    <li class="tr">
+      <span lang="es">Huesca · agosto</span>
+      <span lang="en">Huesca · August</span>
+      <span lang="eo">Huesca · aŭgusto</span>
+    </li>
+    <li class="tr">
+      <span lang="es">En español</span>
+      <span lang="en">In Spanish</span>
+      <span lang="eo">Hispanlingve</span>
+    </li>
+  </ul>
+  <p class="soon tr">
+    <span lang="es">Próximamente en Google Play</span>
+    <span lang="en">Coming soon to Google Play</span>
+    <span lang="eo">Baldaŭ ĉe Google Play</span>
+  </p>
+</li>
+
+<li class="app" style="--c:#7b1fa2">
+  <div class="head">
+    <img src="icons/pilares.png" alt="" width="72" height="72">
+    <div>
+      <h2>Pilares</h2>
+      <p class="kind tr">
+        <span lang="es">Fiestas del Pilar, Zaragoza</span>
+        <span lang="en">Pilar festival, Zaragoza</span>
+        <span lang="eo">Festoj de Pilar, Zaragoza</span>
+      </p>
+    </div>
+  </div>
+  <p class="tr">
+    <span lang="es">Todo el programa de las fiestas, con cada acto en
+      el mapa y su horario. App no oficial.</span>
+    <span lang="en">The festival's whole programme, with every event
+      on the map and its times. Unofficial app.</span>
+    <span lang="eo">La tuta programo de la festoj, kun ĉiu evento sur
+      la mapo kaj ĝia horaro. Neoficiala aplikaĵo.</span>
+  </p>
+  <ul class="chips">
+    <li class="tr">
+      <span lang="es">Zaragoza · octubre</span>
+      <span lang="en">Zaragoza · October</span>
+      <span lang="eo">Zaragoza · oktobro</span>
+    </li>
+    <li class="tr">
+      <span lang="es">En español</span>
+      <span lang="en">In Spanish</span>
+      <span lang="eo">Hispanlingve</span>
+    </li>
+  </ul>
+  <p class="soon tr">
+    <span lang="es">Próximamente en Google Play</span>
+    <span lang="en">Coming soon to Google Play</span>
+    <span lang="eo">Baldaŭ ĉe Google Play</span>
+  </p>
+</li>
+
+<li class="app" style="--c:#3fb6e0">
+  <div class="head">
+    <img src="icons/coldsleep.png" alt="" width="72" height="72">
+    <div>
+      <h2>Coldsleep</h2>
+      <p class="kind tr">
+        <span lang="es">Un juego idle en el espacio profundo</span>
+        <span lang="en">An idle game in deep space</span>
+        <span lang="eo">Inkrementa ludo en la profunda kosmo</span>
+      </p>
+    </div>
+  </div>
+  <p class="tr">
+    <span lang="es">Eres la IA de una nave a la deriva: despiertas
+      dañada y sin memoria mientras la tripulación duerme
+      criogenizada. Una novela corta servida a través de un juego
+      idle.</span>
+    <span lang="en">You are the AI of a drifting ship: you wake up
+      damaged and without memory while the crew sleeps in cryo. A
+      short novel served through an idle game.</span>
+    <span lang="eo">Vi estas la AI de drivanta ŝipo: vi vekiĝas
+      difektita kaj sen memoro, dum la skipo dormas frostigita.
+      Mallonga romano servata per inkrementa ludo.</span>
+  </p>
+  <ul class="chips">
+    <li>Android</li>
+    <li>Español · English · Esperanto</li>
+  </ul>
+  <p class="soon tr">
+    <span lang="es">Próximamente en Google Play</span>
+    <span lang="en">Coming soon to Google Play</span>
+    <span lang="eo">Baldaŭ ĉe Google Play</span>
+  </p>
+</li>
+
+</ul>
+</main>
+
+<footer>
+  <p>
+    <span class="tr"><span lang="es">Contacto:</span><span
+      lang="en">Contact:</span><span lang="eo">Kontakto:</span></span>
+    <a href="mailto:unexpectedevelopments@poiu.bid"
+      >unexpectedevelopments@poiu.bid</a>
+  </p>
+  <p>© 2026 UnexpecteDevelopments</p>
+</footer>
+</div>
+
+<script>
+// The page's language: ?lang=, then the last one picked, then the
+// browser's, then English. Spanish is in the markup for no script.
+(function () {
+  var langs = ["es", "en", "eo"];
+  var html = document.documentElement;
+  function set(lang, keep) {
+    html.lang = html.dataset.lang = lang;
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.set === lang));
+    });
+    if (keep) {
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    }
+  }
+  function first() {
+    var asked = new URLSearchParams(location.search).get("lang");
+    var kept = null;
+    try { kept = localStorage.getItem("lang"); } catch (e) {}
+    var browser = (navigator.languages || [navigator.language || ""])
+      .map(function (l) { return l.slice(0, 2).toLowerCase(); });
+    return [asked, kept].concat(browser, "en").filter(function (l) {
+      return langs.indexOf(l) >= 0;
+    })[0];
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.set, true); });
+  });
+  set(first(), false);
+})();
+</script>
+</body>
+</html>
