@@ -14,6 +14,8 @@ its inline style and script, and `icons/`.
   so each says "coming soon" instead of linking to its store page.
   When one opens, its badge becomes a link to
   `https://play.google.com/store/apps/details?id=<package>`.
+  One that can be tried on the web already has a link to it beside
+  the badge (`.try`): Birradar, at https://birradar.poiu.bid/.
 - **Icons:** each app's 512 px Play or web icon, at 256 px through
   pngquant. Sources: `etpa/art/play-icon-512.png` (as `stories.png`),
   `birradar/app/web/icons/Icon-512.png`,

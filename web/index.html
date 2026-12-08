@@ -115,6 +115,18 @@ h2 { font: 600 1.5rem/1.15 var(--serif); margin: 0; }
   font-size: .8125rem; padding: .2rem .65rem; border-radius: 999px;
   background: var(--chip); color: var(--soft);
 }
+.actions {
+  margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.actions .soon { margin: 0; }
+.try {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-weight: 600; font-size: .875rem; padding: .5rem .9rem;
+  border-radius: 999px; text-decoration: none; color: #241d16;
+  background: var(--c);
+}
+.try::after { content: "↗"; }
+.try:hover { filter: brightness(1.08); }
 .soon {
   margin-top: auto; display: inline-flex; align-items: center;
   gap: .55rem; align-self: flex-start; font-weight: 600;
@@ -231,11 +243,18 @@ a { color: inherit; text-underline-offset: .2em; }
     </li>
     <li>Español · English · Esperanto</li>
   </ul>
-  <p class="soon tr">
-    <span lang="es">Próximamente en Google Play</span>
-    <span lang="en">Coming soon to Google Play</span>
-    <span lang="eo">Baldaŭ ĉe Google Play</span>
-  </p>
+  <div class="actions">
+    <a class="try tr" href="https://birradar.poiu.bid/">
+      <span lang="es">Pruébala en el navegador</span>
+      <span lang="en">Try it in your browser</span>
+      <span lang="eo">Provu ĝin en la retumilo</span>
+    </a>
+    <p class="soon tr">
+      <span lang="es">Próximamente en Google Play</span>
+      <span lang="en">Coming soon to Google Play</span>
+      <span lang="eo">Baldaŭ ĉe Google Play</span>
+    </p>
+  </div>
 </li>
 
 <li class="app" style="--c:#02a254">
