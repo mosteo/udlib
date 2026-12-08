@@ -1,8 +1,9 @@
 # UnexpecteDevelopments' website
 
-One static page, `index.html`, presenting every app: Etpa, Birradar,
-SanLo, Pilares and Coldsleep. No build step and nothing fetched from
-elsewhere: the page, its inline style and script, and `icons/`.
+One static page, `index.html`, presenting every app: Historias
+interactivas (Etpa, a name never shown), Birradar, SanLo, Pilares and
+Coldsleep. No build step and nothing fetched from elsewhere: the page,
+its inline style and script, and `icons/`.
 
 - **Languages:** Spanish, English and Esperanto, all in the markup
   (`.tr` holds one `<span lang>` per language; CSS shows the one in
@@ -14,7 +15,7 @@ elsewhere: the page, its inline style and script, and `icons/`.
   When one opens, its badge becomes a link to
   `https://play.google.com/store/apps/details?id=<package>`.
 - **Icons:** each app's 512 px Play or web icon, at 256 px through
-  pngquant. Sources: `etpa/art/play-icon-512.png`,
+  pngquant. Sources: `etpa/art/play-icon-512.png` (as `stories.png`),
   `birradar/app/web/icons/Icon-512.png`,
   `coldsleep/output/imagegen/android/playstore-icon-512.png`,
   `sanlo/sanlo/app/web/icons/Icon-512.png` and
