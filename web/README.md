@@ -16,6 +16,11 @@ its inline style and script, and `icons/`.
   `https://play.google.com/store/apps/details?id=<package>`.
   One that can be tried on the web already has a link to it beside
   the badge (`.try`): Birradar, at https://birradar.poiu.bid/.
+- **Testers:** the last card, with no app of its own, invites to
+  the closed tests of all of them: its button opens a Google Form
+  (https://forms.gle/wkSk2WW2ubibxopEA) that collects the email, to
+  paste into the one email list the apps' closed tracks share. Its
+  icon is Material Symbols' `group_add`, inline.
 - **Icons:** each app's 512 px Play or web icon, at 256 px through
   pngquant. Sources: `etpa/art/play-icon-512.png` (as `stories.png`),
   `birradar/app/web/icons/Icon-512.png`,
