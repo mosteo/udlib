@@ -11,7 +11,8 @@ its inline style and script, and `icons/`.
   language is `?lang=`, then the last one picked, then the browser's,
   then English. A new text needs its three spans.
 - **Apps:** none is on Google Play's open testing or production yet,
-  so each says "coming soon" instead of linking to its store page.
+  so each badge (`.soon`) invites to its closed test instead: it
+  opens the testers' Google Form (below).
   When one opens, its badge becomes a link to
   `https://play.google.com/store/apps/details?id=<package>`.
   One that can be tried on the web already has a link to it beside
