@@ -105,6 +105,36 @@ void main() {
     expect(find.text('A title'), findsWidgets);
   });
 
+  testWidgets('the QR dialog fits a phone lying on its side', (tester) async {
+    tester.view.physicalSize = const Size(780, 360);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _wrap(
+        ExternalLinkTile(
+          leading: const Icon(Icons.link),
+          title: 'A title',
+          url: 'https://example.com/path',
+          onShare: (_) async {},
+        ),
+      ),
+    );
+
+    // Too tall for the screen, the column would overflow, and that
+    // fails the test by itself.
+    await tester.tap(find.byIcon(Icons.qr_code_2));
+    await tester.pumpAndSettle();
+
+    final dialog = find.byType(Dialog);
+    final caption = find.descendant(
+      of: dialog,
+      matching: find.text('A title'),
+    );
+    await tester.ensureVisible(caption);
+    await tester.pumpAndSettle();
+    expect(caption.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('tapping the row does not throw (no url_launcher plugin '
       'in the test harness)', (tester) async {
     await tester.pumpWidget(

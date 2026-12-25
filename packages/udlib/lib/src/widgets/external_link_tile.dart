@@ -92,23 +92,27 @@ class ExternalLinkTile extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (context) => Dialog(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // A white plate under the QR regardless of theme: a
-              // dark-themed background would otherwise sit directly
-              // behind the code and confuse a scanner expecting a
-              // light quiet zone.
-              Container(
-                color: Colors.white,
-                padding: const EdgeInsets.all(16),
-                child: QrImageView(data: url, size: 220),
-              ),
-              const SizedBox(height: 16),
-              Text(title, textAlign: TextAlign.center),
-            ],
+        // Scrolls because the code has a fixed size: on a phone lying
+        // on its side it does not fit together with the title.
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // A white plate under the QR regardless of theme: a
+                // dark-themed background would otherwise sit directly
+                // behind the code and confuse a scanner expecting a
+                // light quiet zone.
+                Container(
+                  color: Colors.white,
+                  padding: const EdgeInsets.all(16),
+                  child: QrImageView(data: url, size: 220),
+                ),
+                const SizedBox(height: 16),
+                Text(title, textAlign: TextAlign.center),
+              ],
+            ),
           ),
         ),
       ),

@@ -8,6 +8,12 @@ governs what belongs here.
 
 Versions are git tags; there is no package version bump per release.
 
+## v0.7.2 — 2026-12-26
+
+- `ExternalLinkTile`: the QR dialog scrolls when it does not fit. With
+  the phone lying on its side it overflowed, and the title that says
+  which link the code is for was drawn outside the dialog.
+
 ## v0.7.1 — 2026-08-29
 
 - `share_plus` bumped to `^13.3.0` (was `^11.1.0`, the version that
