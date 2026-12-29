@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import socket
 import sys
 from pathlib import Path
 
@@ -33,6 +34,10 @@ from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 SCOPES = ["https://www.googleapis.com/auth/androidpublisher"]
+
+# How long to wait for Play to answer, in seconds. The client library's
+# own 60 can run out while Play digests an 80 MB bundle.
+PLAY_TIMEOUT = 120
 
 
 def _app_repo_root() -> Path:
@@ -163,6 +168,9 @@ def main() -> int:
         )
         return 1
 
+    # The documented way to change it: the client library reads this
+    # default when it builds its connection.
+    socket.setdefaulttimeout(PLAY_TIMEOUT)
     creds = service_account.Credentials.from_service_account_file(
         str(key_file), scopes=SCOPES
     )

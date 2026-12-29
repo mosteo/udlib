@@ -8,6 +8,12 @@ governs what belongs here.
 
 Versions are git tags; there is no package version bump per release.
 
+## v0.7.3 — 2026-12-29
+
+- `upload_play_release.py` waits two minutes for Play to answer, not
+  one: sanlo's 80 MB bundle timed out twice in a row, with nothing
+  published. The next try, with a longer wait, went through.
+
 ## v0.7.2 — 2026-12-26
 
 - `ExternalLinkTile`: the QR dialog scrolls when it does not fit. With
